@@ -14,6 +14,9 @@ import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
 import { TransaccionCompras } from './components/transaccion-compras/transaccion-compras';
 import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
 import { ReporteProveedor } from './components/reporte-proveedor/reporte-proveedor';
+import { RegistroHabitacion } from './components/registro-habitacion/registro-habitacion';
+import { ConsultaHabitacion } from './components/consulta-habitacion/consulta-habitacion';
+import { ReporteHabitacion } from './components/reporte-habitacion/reporte-habitacion';
 
 
 export const routes: Routes = [
@@ -31,6 +34,13 @@ export const routes: Routes = [
 
     //Registrar dos tablas relacionadas con Ubigeo
     { path: 'registroDocente', component: RegistroDocente },
+
+    //Simulacro EF - Registrar Habitacion (habitacion + datacatalogo)
+    { path: 'registroHabitacion', component: RegistroHabitacion },
+    //Simulacro EF - Consulta Habitacion por 2 campos (tipo + estado)
+    { path: 'consultaHabitacion', component: ConsultaHabitacion },
+    //Simulacro EF - Reporte grafico de Habitacion (tipo / estado / piso)
+    { path: 'reporteHabitacion', component: ReporteHabitacion },
  
     //Listados
     { path: 'listaRevistaV1', component: ListaRevista },

@@ -1,0 +1,64 @@
+<app-menu></app-menu>
+<div class="container">
+    <mat-toolbar color="primary">
+        <span role="heading">Registro de Nueva Habitación</span>
+    </mat-toolbar>
+
+  <form [formGroup]="forms"
+    class="form-grid"
+    autocomplete="off"
+    (ngSubmit)="enviar()"
+    style="margin-top: 20px;"
+  >
+
+  <mat-form-field>
+    <mat-label>Número</mat-label>
+    <input matInput formControlName="numero" placeholder="Ej. 101" maxlength="10" />
+    <mat-error *ngIf="forms.controls.numero.hasError('required')">El número es obligatorio</mat-error>
+    <mat-error *ngIf="forms.controls.numero.hasError('pattern')">Solo dígitos (1 a 10)</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Piso</mat-label>
+    <input matInput type="number" formControlName="piso" placeholder="Ej. 1" />
+    <mat-error *ngIf="forms.controls.piso.hasError('required')">El piso es obligatorio</mat-error>
+    <mat-error *ngIf="forms.controls.piso.hasError('min') || forms.controls.piso.hasError('max')">Piso entre 1 y 50</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Precio por noche</mat-label>
+    <input matInput type="number" formControlName="precioNoche" placeholder="Ej. 180.00" />
+    <mat-error *ngIf="forms.controls.precioNoche.hasError('required')">El precio es obligatorio</mat-error>
+    <mat-error *ngIf="forms.controls.precioNoche.hasError('min') || forms.controls.precioNoche.hasError('max')">Precio entre 50 y 9999</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Tipo de habitación</mat-label>
+    <mat-select formControlName="tipoHabitacion" placeholder="Seleccione">
+         <mat-option *ngFor="let aux of lstTipos" [value]="aux.idDataCatalogo">
+            {{ aux.descripcion }}
+          </mat-option>
+     </mat-select>
+    <mat-error>Seleccione un tipo</mat-error>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Estado de habitación</mat-label>
+    <mat-select formControlName="estadoHabitacion" placeholder="Seleccione">
+         <mat-option *ngFor="let aux of lstEstados" [value]="aux.idDataCatalogo">
+            {{ aux.descripcion }}
+          </mat-option>
+     </mat-select>
+    <mat-error>Seleccione un estado</mat-error>
+  </mat-form-field>
+
+   <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+           <mat-icon>save</mat-icon>
+           <span>Registrar Habitación</span>
+      </button>
+    </div>
+
+  </form>
+
+</div>

@@ -25,4 +25,12 @@ export class UtilService {
   listaTipoProveedor(): Observable<Datacatalogo[]>{
     return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoProveedor')
   }
+
+  listaTipoHabitacion(): Observable<Datacatalogo[]>{
+    return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaTipoHabitacion')
+  }
+
+  listaEstadoHabitacion(): Observable<Datacatalogo[]>{
+    return this.http.get<Datacatalogo[]>(AppSettings.API_ENDPOINT + '/util/listaEstadoHabitacion')
+  }
 }

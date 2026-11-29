@@ -1,0 +1,70 @@
+<app-menu></app-menu>
+<div class="container">
+
+  <mat-toolbar color="primary">
+    <mat-icon style="margin-right: 8px;">bar_chart</mat-icon>
+    <span role="heading" aria-level="1">Reporte Gráfico de Habitaciones</span>
+  </mat-toolbar>
+
+  <!-- RESUMEN -->
+  <div class="resumen">
+    <mat-card class="kpi">
+      <div class="valor">{{ total() }}</div>
+      <div class="texto">Habitaciones registradas</div>
+    </mat-card>
+    <mat-card class="kpi">
+      <div class="valor">{{ disponibles() }}</div>
+      <div class="texto">Disponibles</div>
+    </mat-card>
+    <mat-card class="kpi">
+      <div class="valor">{{ ocupadas() }}</div>
+      <div class="texto">Ocupadas</div>
+    </mat-card>
+  </div>
+
+  <div class="grid-graficos">
+
+    <!-- GRÁFICO 1: POR TIPO -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title><mat-icon>category</mat-icon> Habitaciones por Tipo</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          @if (isBrowser) {
+            <canvas baseChart [type]="'bar'" [data]="barTipoData()" [options]="barOptions"></canvas>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- GRÁFICO 2: POR ESTADO -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title><mat-icon>donut_large</mat-icon> Habitaciones por Estado</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          @if (isBrowser) {
+            <canvas baseChart [type]="'doughnut'" [data]="doughnutEstadoData()" [options]="doughnutOptions"></canvas>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- GRÁFICO 3: POR PISO -->
+    <mat-card class="chart-card full">
+      <mat-card-header>
+        <mat-card-title><mat-icon>apartment</mat-icon> Habitaciones por Piso</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          @if (isBrowser) {
+            <canvas baseChart [type]="'bar'" [data]="barPisoData()" [options]="horizontalBarOptions"></canvas>
+          }
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+</div>

@@ -1,0 +1,59 @@
+.container {
+  padding: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+mat-toolbar {
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  padding: 16px;
+  text-align: center;
+}
+.kpi .valor { font-size: 32px; font-weight: 700; color: #2c3e50; }
+.kpi .texto { font-size: 13px; color: #6b7280; margin-top: 4px; }
+
+.grid-graficos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: 24px;
+}
+
+.chart-card { border-radius: 12px; }
+.chart-card.full { grid-column: 1 / -1; }
+
+.chart-card mat-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-container {
+  position: relative;
+  height: 320px;
+  padding: 16px;
+}
+
+.sin-datos {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 0;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 10px; }
+  .grid-graficos { grid-template-columns: 1fr; }
+  .chart-container { height: 260px; padding: 8px; }
+}

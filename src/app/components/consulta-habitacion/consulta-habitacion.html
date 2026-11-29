@@ -1,0 +1,100 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">hotel</mat-icon>
+    <span role="heading" aria-level="1">Consulta de Habitaciones</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms"
+        class="form-grid"
+        autocomplete="off"
+        (ngSubmit)="filtrar()"
+        style="margin-top: 20px;">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Tipo de habitación</mat-label>
+      <mat-select formControlName="tipo">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (tipo of lstTipos(); track tipo.idDataCatalogo) {
+          <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Estado de habitación</mat-label>
+      <mat-select formControlName="estado">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (estado of lstEstados(); track estado.idDataCatalogo) {
+          <mat-option [value]="estado.idDataCatalogo">{{ estado.descripcion }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>search</mat-icon>
+        <span>Filtrar</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+
+  </form>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" style="margin-top: 20px;"></mat-progress-bar>
+  }
+
+  <table mat-table matSort [dataSource]="dataSource" class="mat-elevation-z8 table" style="margin-top: 20px;">
+
+    <ng-container matColumnDef="idHabitacion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Código </th>
+      <td mat-cell *matCellDef="let h"> {{ h.idHabitacion }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="numero">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Número </th>
+      <td mat-cell *matCellDef="let h"> {{ h.numero }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="piso">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Piso </th>
+      <td mat-cell *matCellDef="let h"> {{ h.piso }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="precioNoche">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Precio/Noche </th>
+      <td mat-cell *matCellDef="let h"> {{ h.precioNoche | currency:'PEN':'S/ ' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tipoHabitacion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo </th>
+      <td mat-cell *matCellDef="let h"> {{ h.tipoHabitacion?.descripcion }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="estadoHabitacion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+      <td mat-cell *matCellDef="let h">
+        <span class="estado" [ngClass]="claseEstado(h)">{{ h.estadoHabitacion?.descripcion }}</span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">No se encontraron habitaciones</td>
+    </tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]"
+                 [pageSize]="5"
+                 showFirstLastButtons
+                 aria-label="Paginación de habitaciones">
+  </mat-paginator>
+
+</div>
